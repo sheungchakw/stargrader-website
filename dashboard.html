@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarGrader - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="hidden md:flex md:flex-shrink-0">
+            <div class="flex flex-col w-64 gradient-bg text-white">
+                <div class="flex items-center justify-center h-16 px-4 border-b border-blue-400">
+                    <div class="flex items-center">
+                        <i class="fas fa-book-open text-2xl mr-2"></i>
+                        <span class="text-xl font-semibold">StarGrader</span>
+                    </div>
+                </div>
+                <div class="flex flex-col flex-grow px-4 py-4 overflow-y-auto">
+                    <div class="space-y-2">
+                        <a href="./dashboard.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer bg-blue-700">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            <span>Dashboard</span>
+                        </div></a>
+                        <a href="./students.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-users mr-3"></i>
+                            <span>Students</span>
+                        </div></a>
+                        <a href="./analytics.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-chart-line mr-3"></i>
+                            <span>Analytics</span>
+                        </div></a>
+                        <a href="./teachplan.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-calendar-alt mr-3"></i>
+                            <span>Teaching Plan</span>
+                        </div></a>
+                        <a href="./resources.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-file-alt mr-3"></i>
+                            <span>Resources</span>
+                        </div></a>
+                        <a href="./settings.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-cog mr-3"></i>
+                            <span>Settings</span>
+                        </div></a>
+                    </div>
+                    <div class="mt-auto mb-4 px-4">
+                        <div class="bg-blue-700 rounded-lg p-3">
+                            <div class="flex items-center">
+                                <div class="bg-blue-500 rounded-full p-2">
+                                    <i class="fas fa-bell text-white"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium">Upcoming DSE</p>
+                                    <p class="text-xs">15 days remaining</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex flex-col flex-1 overflow-hidden">
+            <!-- Top Navigation -->
+            <div class="flex items-center justify-between h-16 bg-white border-b border-gray-200 px-4">
+                <div class="flex items-center">
+                    <i class="fas fa-bars text-gray-500 mr-4 md:hidden"></i>
+                    <h1 class="text-xl font-semibold text-gray-800">Teacher Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-search text-gray-400 absolute left-3 top-2"></i>
+                        <input type="text" placeholder="Search..." class="pl-10 pr-4 py-1 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-500 text-xl cursor-pointer"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                    </div>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" class="h-8 w-8 rounded-full">
+                        <span class="ml-2 text-gray-700 hidden md:inline">Ms. Chan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="flex-1 overflow-auto p-4">
+                <!-- Welcome Banner -->
+                <div class="gradient-bg rounded-xl p-6 text-white mb-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-2">Welcome back, Ms. Chan!</h2>
+                            <p class="opacity-90">Here's your overview of class performance and upcoming teaching schedule.</p>
+                        </div>
+                        <div class="mt-4 md:mt-0 bg-white bg-opacity-20 rounded-lg px-4 py-2">
+                            <p class="text-sm">Current Class: <span class="font-semibold">6A English</span></p>
+                            <p class="text-sm">Students: <span class="font-semibold">32</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-xl p-4 shadow-sm card-hover">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Average Score</p>
+                                <h3 class="text-2xl font-bold text-blue-600">72.5%</h3>
+                                <p class="text-sm text-green-500 flex items-center">
+                                    <i class="fas fa-arrow-up mr-1"></i> 2.3% from last test
+                                </p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-chart-bar text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-sm card-hover">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Top Students</p>
+                                <h3 class="text-2xl font-bold text-green-600">8</h3>
+                                <p class="text-sm text-gray-500">Scored above 85%</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-star text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-sm card-hover">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Needs Attention</p>
+                                <h3 class="text-2xl font-bold text-red-600">5</h3>
+                                <p class="text-sm text-red-500 flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i> Below 50%
+                                </p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-sm card-hover">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Attendance Rate</p>
+                                <h3 class="text-2xl font-bold text-purple-600">94.7%</h3>
+                                <p class="text-sm text-gray-500">This month</p>
+                            </div>
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <i class="fas fa-user-check text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Class Performance Chart -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-semibold text-lg">Class Performance Trend</h3>
+                                <div class="flex space-x-2">
+                                    <button class="px-3 py-1 text-xs bg-blue-100 text-blue-600 rounded-full">Reading</button>
+                                    <button class="px-3 py-1 text-xs bg-gray-100 text-gray-600 rounded-full">Writing</button>
+                                    <button class="px-3 py-1 text-xs bg-gray-100 text-gray-600 rounded-full">Listening</button>
+                                    <button class="px-3 py-1 text-xs bg-gray-100 text-gray-600 rounded-full">Speaking</button>
+                                </div>
+                            </div>
+                            <div class="h-64">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Student Progress -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-semibold text-lg">Student Progress</h3>
+                                <select class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option>All Students</option>
+                                    <option>Top Performers</option>
+                                    <option>Needs Improvement</option>
+                                </select>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Test</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Current</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Progress</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                                        <span class="text-blue-600 font-medium">CW</span>
+                                                    </div>
+                                                    <div class="ml-3">
+                                                        <p class="text-sm font-medium text-gray-900">Chan Wai</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">78%</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">85%</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                    +7%
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-blue-600">
+                                                <a href="#" class="hover:underline">View</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center">
+                                                        <span class="text-purple-600 font-medium">LT</span>
+                                                    </div>
+                                                    <div class="ml-3">
+                                                        <p class="text-sm font-medium text-gray-900">Lee Tsz</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">82%</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">88%</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                    +6%
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-blue-600">
+                                                <a href="#" class="hover:underline">View</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-yellow-100 flex items-center justify-center">
+                                                        <span class="text-yellow-600 font-medium">WH</span>
+                                                    </div>
+                                                    <div class="ml-3">
+                                                        <p class="text-sm font-medium text-gray-900">Wong Ho</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">65%</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">62%</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                                    -3%
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-blue-600">
+                                                <a href="#" class="hover:underline">View</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-pink-100 flex items-center justify-center">
+                                                        <span class="text-pink-600 font-medium">CL</span>
+                                                    </div>
+                                                    <div class="ml-3">
+                                                        <p class="text-sm font-medium text-gray-900">Cheung Lai</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">58%</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">71%</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                    +13%
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-blue-600">
+                                                <a href="#" class="hover:underline">View</a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-6">
+                        <!-- Teaching Plan -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-semibold text-lg">Upcoming Teaching Plan</h3>
+                                <button class="text-blue-600 text-sm font-medium">View All</button>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="bg-blue-100 rounded-lg p-2 mr-3">
+                                        <i class="fas fa-book text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Paper 1 Reading</p>
+                                        <p class="text-sm text-gray-500">Tomorrow, 9:00 AM</p>
+                                        <p class="text-xs mt-1 text-gray-500">Focus: Comprehension strategies</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-purple-100 rounded-lg p-2 mr-3">
+                                        <i class="fas fa-pen-fancy text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Paper 2 Writing</p>
+                                        <p class="text-sm text-gray-500">Wed, 10:30 AM</p>
+                                        <p class="text-xs mt-1 text-gray-500">Essay structures & vocabulary</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-green-100 rounded-lg p-2 mr-3">
+                                        <i class="fas fa-headphones text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Paper 3 Listening</p>
+                                        <p class="text-sm text-gray-500">Fri, 2:00 PM</p>
+                                        <p class="text-xs mt-1 text-gray-500">Practice test & review</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-yellow-100 rounded-lg p-2 mr-3">
+                                        <i class="fas fa-comments text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Paper 4 Speaking</p>
+                                        <p class="text-sm text-gray-500">Next Mon, 11:00 AM</p>
+                                        <p class="text-xs mt-1 text-gray-500">Group discussion practice</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Distribution -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <h3 class="font-semibold text-lg mb-4">Skill Distribution</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <div class="relative w-24 h-24 mx-auto mb-2">
+                                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e6e6e6" stroke-width="3"></circle>
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="80 100" stroke-linecap="round" class="progress-ring__circle"></circle>
+                                            <text x="18" y="18" text-anchor="middle" dy=".3em" class="text-sm font-bold">80%</text>
+                                        </svg>
+                                    </div>
+                                    <p class="text-center text-sm font-medium">Reading</p>
+                                </div>
+                                <div>
+                                    <div class="relative w-24 h-24 mx-auto mb-2">
+                                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e6e6e6" stroke-width="3"></circle>
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="75 100" stroke-linecap="round" class="progress-ring__circle"></circle>
+                                            <text x="18" y="18" text-anchor="middle" dy=".3em" class="text-sm font-bold">75%</text>
+                                        </svg>
+                                    </div>
+                                    <p class="text-center text-sm font-medium">Writing</p>
+                                </div>
+                                <div>
+                                    <div class="relative w-24 h-24 mx-auto mb-2">
+                                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e6e6e6" stroke-width="3"></circle>
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="68 100" stroke-linecap="round" class="progress-ring__circle"></circle>
+                                            <text x="18" y="18" text-anchor="middle" dy=".3em" class="text-sm font-bold">68%</text>
+                                        </svg>
+                                    </div>
+                                    <p class="text-center text-sm font-medium">Listening</p>
+                                </div>
+                                <div>
+                                    <div class="relative w-24 h-24 mx-auto mb-2">
+                                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e6e6e6" stroke-width="3"></circle>
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#EC4899" stroke-width="3" stroke-dasharray="72 100" stroke-linecap="round" class="progress-ring__circle"></circle>
+                                            <text x="18" y="18" text-anchor="middle" dy=".3em" class="text-sm font-bold">72%</text>
+                                        </svg>
+                                    </div>
+                                    <p class="text-center text-sm font-medium">Speaking</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Top Students -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-semibold text-lg">Top Performers</h3>
+                                <button class="text-blue-600 text-sm font-medium">View All</button>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg student-card">
+                                    <div class="flex items-center">
+                                        <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Student" class="h-10 w-10 rounded-full">
+                                        <div class="ml-3">
+                                            <p class="font-medium">Chan Mei</p>
+                                            <p class="text-xs text-gray-500">Avg: 92%</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-0.5 rounded-full">Top 1</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg student-card">
+                                    <div class="flex items-center">
+                                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student" class="h-10 w-10 rounded-full">
+                                        <div class="ml-3">
+                                            <p class="font-medium">Lee Ka</p>
+                                            <p class="text-xs text-gray-500">Avg: 89%</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded-full">Top 2</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg student-card">
+                                    <div class="flex items-center">
+                                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Student" class="h-10 w-10 rounded-full">
+                                        <div class="ml-3">
+                                            <p class="font-medium">Wong Siu</p>
+                                            <p class="text-xs text-gray-500">Avg: 87%</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2 py-0.5 rounded-full">Top 3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Performance Chart
+        const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+        const performanceChart = new Chart(performanceCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [
+                    {
+                        label: 'Class Average',
+                        data: [65, 68, 70, 72, 71, 73],
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.05)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Top 25%',
+                        data: [82, 84, 86, 87, 88, 89],
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Bottom 25%',
+                        data: [48, 52, 55, 57, 56, 58],
+                        borderColor: '#EF4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.05)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 40,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Sidebar hover effects
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        sidebarItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.querySelector('i').classList.add('text-white');
+            });
+            item.addEventListener('mouseleave', () => {
+                if(!item.classList.contains('bg-blue-700')) {
+                    item.querySelector('i').classList.remove('text-white');
+                }
+            });
+        });
+
+        // Card hover effects
+        const cards = document.querySelectorAll('.card-hover');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-lg');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-lg');
+            });
+        });
+    </script>
+</body>
+</html>

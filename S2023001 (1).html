@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English DSE Essay Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="hidden md:flex md:flex-shrink-0">
+            <div class="flex flex-col w-64 gradient-bg text-white">
+                <div class="flex items-center justify-center h-16 px-4 border-b border-blue-400">
+                    <div class="flex items-center">
+                        <i class="fas fa-book-open text-2xl mr-2"></i>
+                        <span class="text-xl font-semibold">StarGrader</span>
+                    </div>
+                </div>
+                <div class="flex flex-col flex-grow px-4 py-4 overflow-y-auto">
+                    <div class="space-y-2">
+                        <a href="../dashboard.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            <span>Dashboard</span>
+                        </div></a>
+                        <a href="../students.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer bg-blue-700">
+                            <i class="fas fa-users mr-3"></i>
+                            <span>Students</span>
+                        </div></a>
+                        <a href="../analytics.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-chart-line mr-3"></i>
+                            <span>Analytics</span>
+                        </div></a>
+                        <a href="../teachplan.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-calendar-alt mr-3"></i>
+                            <span>Teaching Plan</span>
+                        </div></a>
+                        <a href="../resources.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-file-alt mr-3"></i>
+                            <span>Resources</span>
+                        </div></a>
+                        <a href="../settings.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-cog mr-3"></i>
+                            <span>Settings</span>
+                        </div></a>
+                    </div>
+                    <div class="mt-auto mb-4 px-4">
+                        <div class="bg-blue-700 rounded-lg p-3">
+                            <div class="flex items-center">
+                                <div class="bg-blue-500 rounded-full p-2">
+                                    <i class="fas fa-bell text-white"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium">Upcoming DSE</p>
+                                    <p class="text-xs">15 days remaining</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex flex-col flex-1 overflow-hidden">
+            <!-- Top Navigation -->
+            <div class="flex items-center justify-between h-16 bg-white border-b border-gray-200 px-4">
+                <div class="flex items-center">
+                    <i class="fas fa-bars text-gray-500 mr-4 md:hidden"></i>
+                    <h1 class="text-xl font-semibold text-gray-800">Essay Analytics</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-search text-gray-400 absolute left-3 top-2"></i>
+                        <input type="text" placeholder="Search..." class="pl-10 pr-4 py-1 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-500 text-xl cursor-pointer"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                    </div>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" class="h-8 w-8 rounded-full">
+                        <span class="ml-2 text-gray-700 hidden md:inline">Ms. Chan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="flex-1 overflow-auto p-4">
+                <!-- Student Info -->
+                <div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                        <div class="flex items-center">
+                            <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Student" class="h-16 w-16 rounded-full">
+                            <div class="ml-4">
+                                <h2 class="text-2xl font-bold">Chan Mei</h2>
+                                <p class="text-gray-600">Class 6A | Student ID: S20230012</p>
+                                <div class="flex items-center mt-1">
+                                    <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-0.5 rounded-full">Top Performer</span>
+                                    <span class="ml-2 text-sm text-gray-500">Last essay: 2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <div class="flex space-x-4">
+                                <div class="text-center">
+                                    <p class="text-gray-500 text-sm">Current Score</p>
+                                    <h3 class="text-2xl font-bold text-blue-600">85%</h3>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-gray-500 text-sm">Improvement</p>
+                                    <h3 class="text-2xl font-bold text-green-600">+7%</h3>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-gray-500 text-sm">Class Rank</p>
+                                    <h3 class="text-2xl font-bold text-purple-600">2/32</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Essay Analysis -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Performance Comparison -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-semibold text-lg mb-4">Performance Comparison</h3>
+                            <div class="h-64">
+                                <canvas id="comparisonChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Key Weaknesses -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-semibold text-lg">Key Weaknesses</h3>
+                                <div class="flex space-x-2">
+                                    <button class="px-3 py-1 text-xs bg-blue-100 text-blue-600 rounded-full">Grammar</button>
+                                    <button class="px-3 py-1 text-xs bg-gray-100 text-gray-600 rounded-full">Vocabulary</button>
+                                    <button class="px-3 py-1 text-xs bg-gray-100 text-gray-600 rounded-full">Structure</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Weakness 1 -->
+                            <div class="mb-6 p-4 border border-red-100 rounded-lg bg-red-50">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-red-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-exclamation-triangle text-red-600"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-red-800">1. Tense Shift Errors (L1.1.2.2)</h4>
+                                </div>
+                                <div class="ml-11">
+                                    <p class="text-sm text-gray-700 mb-3">
+                                        <span class="font-semibold">Current Essay:</span> 6 errors (Worse than class average of 3.2)
+                                    </p>
+                                    <p class="text-sm text-gray-700 mb-3">
+                                        <span class="font-semibold">Examples from essay:</span>
+                                    </p>
+                                    <div class="bg-white p-3 rounded-md mb-3 text-sm">
+                                        <p>"When I <span class="mistake-highlight">was</span> young, I <span class="mistake-highlight">am</span> very shy." (Inconsistent past/present tense)</p>
+                                        <p>"She <span class="mistake-highlight">goes</span> to the store yesterday and <span class="mistake-highlight">buys</span> some milk." (Wrong tense for past event)</p>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg">
+                                        <h5 class="font-semibold text-blue-800 mb-2">Tense Consistency Concept</h5>
+                                        <p class="text-sm text-gray-700 mb-3">
+                                            Tense consistency means maintaining the same verb tense throughout a sentence or paragraph when referring to the same time period. Shifting tenses without reason confuses readers about when actions occur.
+                                        </p>
+                                        <h5 class="font-semibold text-blue-800 mb-2">Study Guide</h5>
+                                        <ol class="list-decimal pl-5 text-sm text-gray-700 space-y-2 mb-3">
+                                            <li>Identify the main time frame of your writing (past, present, or future)</li>
+                                            <li>Use consistent verb forms for that time period</li>
+                                            <li>Only change tense when indicating a clear time shift</li>
+                                            <li>For narratives about past events, use past tense throughout</li>
+                                            <li>For general truths or current situations, use present tense</li>
+                                        </ol>
+                                        <h5 class="font-semibold text-blue-800 mb-2">Practice Exercises</h5>
+                                        <div class="text-sm text-gray-700 space-y-3">
+                                            <p>1. Correct the tense errors: "When I (be) young, I (be) very shy."</p>
+                                            <p>2. Rewrite with consistent past tense: "She goes to the store yesterday and buys some milk."</p>
+                                            <p>3. Choose the correct tense: "Last year, my family (travel/travels) to Japan."</p>
+                                            <p>4. Identify the tense error: "I wake up early yesterday and went for a run."</p>
+                                            <p>5. Complete the sentence: "Right now, the students (take) their exams."</p>
+                                            <p>6. Correct this paragraph: "I go to school every day. Yesterday I goes to the library after class. Tomorrow I will went to the park."</p>
+                                            <p>7. Convert to past tense: "She writes a letter to her friend every week."</p>
+                                            <p>8. Identify which sentence has correct tense: 
+                                                a) "He studies hard last night." 
+                                                b) "He studied hard last night."</p>
+                                            <p>9. Rewrite with consistent present tense: "The sun rises in the east. It rose every morning."</p>
+                                            <p>10. Explain why this is wrong: "I am eating dinner when the phone rings."</p>
+                                        </div>
+                                        <div class="mt-4 p-3 bg-green-50 rounded-md hidden" id="answers1">
+                                            <h6 class="font-semibold text-green-800 mb-2">Answers:</h6>
+                                            <p>1. was, was</p>
+                                            <p>2. "She went to the store yesterday and bought some milk."</p>
+                                            <p>3. traveled</p>
+                                            <p>4. "wake" should be "woke"</p>
+                                            <p>5. are taking</p>
+                                            <p>6. "I go to school every day. Yesterday I went to the library after class. Tomorrow I will go to the park."</p>
+                                            <p>7. "She wrote a letter to her friend every week."</p>
+                                            <p>8. b)</p>
+                                            <p>9. "The sun rises in the east. It rises every morning."</p>
+                                            <p>10. Mixing present continuous with simple present for simultaneous actions. Should be: "I was eating dinner when the phone rang."</p>
+                                        </div>
+                                        <button onclick="document.getElementById('answers1').classList.toggle('hidden')" class="mt-2 text-blue-600 text-sm font-medium">Show/Hide Answers</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Weakness 2 -->
+                            <div class="mb-6 p-4 border border-red-100 rounded-lg bg-red-50">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-red-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-exclamation-triangle text-red-600"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-red-800">2. Preposition Errors (L1.1.5.2)</h4>
+                                </div>
+                                <div class="ml-11">
+                                    <p class="text-sm text-gray-700 mb-3">
+                                        <span class="font-semibold">Current Essay:</span> 5 errors (Worse than class average of 2.8)
+                                    </p>
+                                    <p class="text-sm text-gray-700 mb-3">
+                                        <span class="font-semibold">Examples from essay:</span>
+                                    </p>
+                                    <div class="bg-white p-3 rounded-md mb-3 text-sm">
+                                        <p>"I'm interested <span class="mistake-highlight">for</span> joining the club." (Should be "in")</p>
+                                        <p>"She arrived <span class="mistake-highlight">to</span> the airport at noon." (Should be "at")</p>
+                                        <p>"We discussed <span class="mistake-highlight">about</span> the project." (Should remove "about")</p>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg">
+                                        <h5 class="font-semibold text-blue-800 mb-2">Preposition Usage Concept</h5>
+                                        <p class="text-sm text-gray-700 mb-3">
+                                            Prepositions are words that show relationships between other words in a sentence, indicating time, place, direction, or introducing objects. English prepositions often don't translate directly from Chinese, making them particularly challenging.
+                                        </p>
+                                        <h5 class="font-semibold text-blue-800 mb-2">Study Guide</h5>
+                                        <ol class="list-decimal pl-5 text-sm text-gray-700 space-y-2 mb-3">
+                                            <li>Memorize common verb+preposition combinations (e.g., "interested in")</li>
+                                            <li>Learn fixed expressions with prepositions (e.g., "at home")</li>
+                                            <li>Note that some verbs don't take prepositions (e.g., "discuss something")</li>
+                                            <li>For time: use "on" for days, "in" for months/years, "at" for specific times</li>
+                                            <li>For place: use "in" for inside areas, "at" for specific points, "on" for surfaces</li>
+                                        </ol>
+                                        <h5 class="font-semibold text-blue-800 mb-2">Practice Exercises</h5>
+                                        <div class="text-sm text-gray-700 space-y-3">
+                                            <p>1. Fill in the blank: "She is afraid ___ spiders." (of/for/about)</p>
+                                            <p>2. Correct the error: "I'm looking forward to see you."</p>
+                                            <p>3. Choose the correct preposition: "The book is (in/on/at) the table."</p>
+                                            <p>4. Identify the mistake: "He apologized about his mistake."</p>
+                                            <p>5. Complete the sentence: "We arrived ___ Hong Kong ___ midnight."</p>
+                                            <p>6. Which is correct? a) "depend of" b) "depend on" c) "depend at"</p>
+                                            <p>7. Correct this sentence: "I'm good in playing basketball."</p>
+                                            <p>8. Fill in the blanks: "I dream ___ traveling ___ Europe."</p>
+                                            <p>9. Identify the preposition error: "She is married with a doctor."</p>
+                                            <p>10. Explain the difference between: "in time" vs. "on time"</p>
+                                        </div>
+                                        <div class="mt-4 p-3 bg-green-50 rounded-md hidden" id="answers2">
+                                            <h6 class="font-semibold text-green-800 mb-2">Answers:</h6>
+                                            <p>1. of</p>
+                                            <p>2. "I'm looking forward to seeing you."</p>
+                                            <p>3. on</p>
+                                            <p>4. "about" should be "for"</p>
+                                            <p>5. in, at</p>
+                                            <p>6. b) "depend on"</p>
+                                            <p>7. "I'm good at playing basketball."</p>
+                                            <p>8. of, to</p>
+                                            <p>9. "with" should be "to"</p>
+                                            <p>10. "on time" means at the scheduled time, "in time" means with enough time to spare</p>
+                                        </div>
+                                        <button onclick="document.getElementById('answers2').classList.toggle('hidden')" class="mt-2 text-blue-600 text-sm font-medium">Show/Hide Answers</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Weakness 3 -->
+                            <div class="p-4 border border-red-100 rounded-lg bg-red-50">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-red-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-exclamation-triangle text-red-600"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-red-800">1. Compound-Complex Sentences (L1.2.2.4)</h4>
+                                </div>
+                                <div class="ml-11">
+                                    <p class="text-sm text-gray-700 mb-3">
+                                        <span class="font-semibold">Current Essay:</span> Only 2 compound-complex sentences (Class average: 4.5)
+                                    </p>
+                                    <p class="text-sm text-red-600 mb-3">
+                                        <span class="font-semibold">Key Weakness:</span> 3% of Language score (0.21) deducted due to underusage
+                                    </p>
+                                    <p class="text-sm text-gray-700 mb-3">
+                                        <span class="font-semibold">Examples from essay:</span>
+                                    </p>
+                                    <div class="bg-white p-3 rounded-md mb-3 text-sm">
+                                        <p>"I like sports. I play basketball. It is fun." (Too simple)</p>
+                                        <p>"Although I was tired, I finished my homework, and then I went to bed." (Good example of compound-complex)</p>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg">
+                                        <h5 class="font-semibold text-blue-800 mb-2">Sentence Variety Concept</h5>
+                                        <p class="text-sm text-gray-700 mb-3">
+                                            Compound-complex sentences combine multiple ideas in sophisticated ways, showing higher-level writing skills. They contain at least two independent clauses and one dependent clause, connected with appropriate conjunctions.
+                                        </p>
+                                        <h5 class="font-semibold text-blue-800 mb-2">Study Guide</h5>
+                                        <ol class="list-decimal pl-5 text-sm text-gray-700 space-y-2 mb-3">
+                                            <li>An independent clause can stand alone as a complete sentence</li>
+                                            <li>A dependent clause cannot stand alone (begins with words like "although", "because", "when")</li>
+                                            <li>Combine clauses using coordinating conjunctions (FANBOYS: for, and, nor, but, or, yet, so)</li>
+                                            <li>Use subordinating conjunctions to introduce dependent clauses</li>
+                                            <li>Vary sentence structure to make writing more interesting</li>
+                                        </ol>
+                                        <h5 class="font-semibold text-blue-800 mb-2">Practice Exercises</h5>
+                                        <div class="text-sm text-gray-700 space-y-3">
+                                            <p>1. Combine these simple sentences into one compound-complex sentence: "It was raining. We went outside. We forgot our umbrellas."</p>
+                                            <p>2. Identify the clauses in: "Although I studied hard, I didn't pass the test, so I was disappointed."</p>
+                                            <p>3. Create a compound-complex sentence using: "she finished her work", "she was tired", "she went home"</p>
+                                            <p>4. Correct this run-on: "I wanted to go to the party my parents said no because I had homework."</p>
+                                            <p>5. Add a dependent clause to make this compound sentence complex: "I enjoy reading, and I often visit the library."</p>
+                                            <p>6. Combine using "while" and "but": "I was cooking dinner. The phone rang. I didn't answer it."</p>
+                                            <p>7. Identify which is compound-complex: 
+                                                a) "I woke up early, and I made breakfast." 
+                                                b) "Because I woke up early, I made breakfast, and I had time to read."</p>
+                                            <p>8. Rewrite this simple sentence as compound-complex: "The movie was interesting."</p>
+                                            <p>9. Create a compound-complex sentence about your weekend plans</p>
+                                            <p>10. Explain the difference between compound and compound-complex sentences</p>
+                                        </div>
+                                        <div class="mt-4 p-3 bg-green-50 rounded-md hidden" id="answers3">
+                                            <h6 class="font-semibold text-green-800 mb-2">Answers:</h6>
+                                            <p>1. "Although it was raining, we went outside, but we forgot our umbrellas."</p>
+                                            <p>2. Dependent: "Although I studied hard"; Independent: "I didn't pass the test", "I was disappointed"</p>
+                                            <p>3. "After she finished her work, she was tired, so she went home."</p>
+                                            <p>4. "I wanted to go to the party, but my parents said no because I had homework."</p>
+                                            <p>5. "When I have free time, I enjoy reading, and I often visit the library."</p>
+                                            <p>6. "While I was cooking dinner, the phone rang, but I didn't answer it."</p>
+                                            <p>7. b)</p>
+                                            <p>8. "The movie was interesting, but I fell asleep because I was tired."</p>
+                                            <p>9. (Sample) "If the weather is nice, I'll go hiking, and I might invite some friends."</p>
+                                            <p>10. Compound has 2+ independent clauses; compound-complex has 2+ independent and 1+ dependent clauses</p>
+                                        </div>
+                                        <button onclick="document.getElementById('answers3').classList.toggle('hidden')" class="mt-2 text-blue-600 text-sm font-medium">Show/Hide Answers</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-6">
+                        <!-- Essay Summary -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-semibold text-lg mb-4">Essay Summary</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <p class="text-gray-600">Title:</p>
+                                    <p class="font-medium">"The Importance of Learning English"</p>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-600">Word Count:</p>
+                                    <p class="font-medium">487 words</p>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-600">Submission Date:</p>
+                                    <p class="font-medium">May 15, 2023</p>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-600">Time Spent:</p>
+                                    <p class="font-medium">65 minutes</p>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-600">Overall Score:</p>
+                                    <p class="font-medium text-blue-600">85/100</p>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-600">DSE Band Prediction:</p>
+                                    <p class="font-medium text-green-600">Band 4 → Band 5</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-200">
+                                <h4 class="font-medium mb-2">Quick Feedback</h4>
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p class="text-sm text-gray-700">
+                                        <span class="font-semibold text-green-600">Strengths:</span> Excellent vocabulary range, clear thesis statement, good paragraph structure
+                                    </p>
+                                    <p class="text-sm text-gray-700 mt-2">
+                                        <span class="font-semibold text-red-600">Areas for Improvement:</span> Tense consistency, preposition usage, sentence variety
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Distribution -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-semibold text-lg mb-4">Skill Distribution</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <div class="relative w-24 h-24 mx-auto mb-2">
+                                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e6e6e6" stroke-width="3"></circle>
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="80 100" stroke-linecap="round" class="progress-ring__circle"></circle>
+                                            <text x="18" y="18" text-anchor="middle" dy=".3em" class="text-sm font-bold">80%</text>
+                                        </svg>
+                                    </div>
+                                    <p class="text-center text-sm font-medium">Grammar</p>
+                                </div>
+                                <div>
+                                    <div class="relative w-24 h-24 mx-auto mb-2">
+                                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e6e6e6" stroke-width="3"></circle>
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="88 100" stroke-linecap="round" class="progress-ring__circle"></circle>
+                                            <text x="18" y="18" text-anchor="middle" dy=".3em" class="text-sm font-bold">88%</text>
+                                        </svg>
+                                    </div>
+                                    <p class="text-center text-sm font-medium">Vocabulary</p>
+                                </div>
+                                <div>
+                                    <div class="relative w-24 h-24 mx-auto mb-2">
+                                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e6e6e6" stroke-width="3"></circle>
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="82 100" stroke-linecap="round" class="progress-ring__circle"></circle>
+                                            <text x="18" y="18" text-anchor="middle" dy=".3em" class="text-sm font-bold">82%</text>
+                                        </svg>
+                                    </div>
+                                    <p class="text-center text-sm font-medium">Organization</p>
+                                </div>
+                                <div>
+                                    <div class="relative w-24 h-24 mx-auto mb-2">
+                                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e6e6e6" stroke-width="3"></circle>
+                                            <circle cx="18" cy="18" r="15" fill="none" stroke="#EC4899" stroke-width="3" stroke-dasharray="78 100" stroke-linecap="round" class="progress-ring__circle"></circle>
+                                            <text x="18" y="18" text-anchor="middle" dy=".3em" class="text-sm font-bold">78%</text>
+                                        </svg>
+                                    </div>
+                                    <p class="text-center text-sm font-medium">Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Improvement Areas -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-semibold text-lg mb-4">Improvement Areas</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start">
+                                    <div class="bg-red-100 rounded-full p-1 mt-1 mr-3">
+                                        <i class="fas fa-exclamation-circle text-red-600 text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Tense Shift Errors</p>
+                                        <p class="text-xs text-gray-500">6 errors (3.2 class avg)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-red-100 rounded-full p-1 mt-1 mr-3">
+                                        <i class="fas fa-exclamation-circle text-red-600 text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Preposition Errors</p>
+                                        <p class="text-xs text-gray-500">5 errors (2.8 class avg)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-red-100 rounded-full p-1 mt-1 mr-3">
+                                        <i class="fas fa-exclamation-circle text-red-600 text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Sentence Variety</p>
+                                        <p class="text-xs text-gray-500">Only 2 compound-complex (4.5 class avg)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Strengths -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <h3 class="font-semibold text-lg mb-4">Strengths</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start">
+                                    <div class="bg-green-100 rounded-full p-1 mt-1 mr-3">
+                                        <i class="fas fa-check-circle text-green-600 text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Vocabulary Range</p>
+                                        <p class="text-xs text-gray-500">Used 12 AWL words (8 class avg)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-green-100 rounded-full p-1 mt-1 mr-3">
+                                        <i class="fas fa-check-circle text-green-600 text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Thesis Clarity</p>
+                                        <p class="text-xs text-gray-500">Clear position statement</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-green-100 rounded-full p-1 mt-1 mr-3">
+                                        <i class="fas fa-check-circle text-green-600 text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Paragraph Unity</p>
+                                        <p class="text-xs text-gray-500">All paragraphs focused on one main idea</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comparison Chart
+        const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+        const comparisonChart = new Chart(comparisonCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Grammar', 'Vocabulary', 'Organization', 'Content', 'Overall'],
+                datasets: [
+                    {
+                        label: 'Class Average',
+                        data: [78, 82, 76, 72, 77],
+                        backgroundColor: 'rgba(99, 102, 241, 0.5)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'This Essay',
+                        data: [80, 88, 82, 78, 85],
+                        backgroundColor: 'rgba(16, 185, 129, 0.5)',
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Previous Essay',
+                        data: [72, 85, 78, 75, 78],
+                        backgroundColor: 'rgba(209, 213, 219, 0.5)',
+                        borderColor: 'rgba(209, 213, 219, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Score (%)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.raw + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Sidebar hover effects
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        sidebarItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.querySelector('i').classList.add('text-white');
+            });
+            item.addEventListener('mouseleave', () => {
+                if(!item.classList.contains('bg-blue-700')) {
+                    item.querySelector('i').classList.remove('text-white');
+                }
+            });
+        });
+
+        // Card hover effects
+        const cards = document.querySelectorAll('.card-hover');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-lg');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-lg');
+            });
+        });
+    </script>
+</body>
+</html>

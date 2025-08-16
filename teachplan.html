@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching Plan | StarGrader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="hidden md:flex md:flex-shrink-0">
+            <div class="flex flex-col w-64 gradient-bg text-white">
+                <div class="flex items-center justify-center h-16 px-4 border-b border-blue-400">
+                    <div class="flex items-center">
+                        <i class="fas fa-book-open text-2xl mr-2"></i>
+                        <span class="text-xl font-semibold">StarGrader</span>
+                    </div>
+                </div>
+                <div class="flex flex-col flex-grow px-4 py-4 overflow-y-auto">
+                    <div class="space-y-2">
+                        <a href="./dashboard.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            <span>Dashboard</span>
+                        </div></a>
+                        <a href="./students.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-users mr-3"></i>
+                            <span>Students</span>
+                        </div></a>
+                        <a href="./analytics.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-chart-line mr-3"></i>
+                            <span>Analytics</span>
+                        </div></a>
+                        <a href="./teachplan.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer bg-blue-700">
+                            <i class="fas fa-calendar-alt mr-3"></i>
+                            <span>Teaching Plan</span>
+                        </div></a>
+                        <a href="./resources.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-file-alt mr-3"></i>
+                            <span>Resources</span>
+                        </div></a>
+                        <a href="./settings.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-cog mr-3"></i>
+                            <span>Settings</span>
+                        </div></a>
+                    </div>
+                    <div class="mt-auto mb-4 px-4">
+                        <div class="bg-blue-700 rounded-lg p-3">
+                            <div class="flex items-center">
+                                <div class="bg-blue-500 rounded-full p-2">
+                                    <i class="fas fa-bell text-white"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium">Upcoming DSE</p>
+                                    <p class="text-xs">15 days remaining</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex flex-col flex-1 overflow-hidden">
+            <!-- Top Navigation -->
+            <div class="flex items-center justify-between h-16 bg-white border-b border-gray-200 px-4">
+                <div class="flex items-center">
+                    <i class="fas fa-bars text-gray-500 mr-4 md:hidden"></i>
+                    <h1 class="text-xl font-semibold text-gray-800">Teaching Plan</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-search text-gray-400 absolute left-3 top-2"></i>
+                        <input type="text" placeholder="Search lessons..." class="pl-10 pr-4 py-1 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-500 text-xl cursor-pointer"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                    </div>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" class="h-8 w-8 rounded-full">
+                        <span class="ml-2 text-gray-700 hidden md:inline">Ms. Chan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="flex-1 overflow-auto p-4">
+                <!-- Header and Actions -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">DSE English Teaching Plan</h2>
+                        <p class="text-gray-600">Manage your lesson plans and teaching schedule for 6A English</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <button class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center">
+                            <i class="fas fa-calendar-plus mr-2"></i>
+                            <span>Add Lesson</span>
+                        </button>
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+                            <i class="fas fa-download mr-2"></i>
+                            <span>Export Plan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="bg-white rounded-xl p-1 mb-6 shadow-sm">
+                    <div class="flex border-b border-gray-200">
+                        <button class="px-4 py-2 text-sm font-medium tab-active">
+                            Current Plan
+                        </button>
+                        <button class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">
+                            Past Lessons
+                        </button>
+                        <button class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">
+                            Templates
+                        </button>
+                        <button class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700">
+                            Standards
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Week Selector -->
+                <div class="bg-white rounded-xl p-4 mb-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <button class="p-2 rounded-full hover:bg-gray-100">
+                                <i class="fas fa-chevron-left text-gray-500"></i>
+                            </button>
+                            <h3 class="font-semibold">Week 12 (Mar 18 - Mar 24)</h3>
+                            <button class="p-2 rounded-full hover:bg-gray-100">
+                                <i class="fas fa-chevron-right text-gray-500"></i>
+                            </button>
+                            <span class="text-sm text-gray-500">DSE Countdown: 6 weeks</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1 text-sm bg-blue-100 text-blue-600 rounded-lg">Week</button>
+                            <button class="px-3 py-1 text-sm bg-gray-100 text-gray-600 rounded-lg">Month</button>
+                            <button class="px-3 py-1 text-sm bg-gray-100 text-gray-600 rounded-lg">Term</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teaching Plan Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left Column - Lesson List -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <!-- Monday -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-lg flex items-center">
+                                    <span class="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded-full">Mon</span>
+                                    March 18
+                                </h3>
+                                <button class="text-blue-600 text-sm font-medium flex items-center">
+                                    <i class="fas fa-plus mr-1"></i> Add Lesson
+                                </button>
+                            </div>
+                            <div class="space-y-3">
+                                <!-- Lesson Card -->
+                                <div class="lesson-card border border-gray-200 rounded-lg p-4 cursor-pointer">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <div class="flex items-center mb-1">
+                                                <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded mr-2">9:00 AM</span>
+                                                <span class="text-sm font-medium">Paper 1 - Reading</span>
+                                            </div>
+                                            <h4 class="font-semibold text-gray-800">Comprehension Strategies</h4>
+                                            <p class="text-sm text-gray-600 mt-1">Focus on skimming and scanning techniques for DSE reading paper.</p>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <button class="p-2 text-gray-400 hover:text-blue-600">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-2 text-gray-400 hover:text-red-600">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center mt-3 pt-3 border-t border-gray-100">
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded mr-2">Handout</span>
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded mr-2">PPT</span>
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded">Video</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Lesson Card -->
+                                <div class="lesson-card border border-gray-200 rounded-lg p-4 cursor-pointer">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <div class="flex items-center mb-1">
+                                                <span class="bg-green-600 text-white text-xs px-2 py-0.5 rounded mr-2">11:30 AM</span>
+                                                <span class="text-sm font-medium">Paper 2 - Writing</span>
+                                            </div>
+                                            <h4 class="font-semibold text-gray-800">Essay Structure Review</h4>
+                                            <p class="text-sm text-gray-600 mt-1">Practice with different essay types: argumentative, discursive, and letter writing.</p>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <button class="p-2 text-gray-400 hover:text-blue-600">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-2 text-gray-400 hover:text-red-600">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center mt-3 pt-3 border-t border-gray-100">
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded mr-2">Worksheet</span>
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded">Rubric</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wednesday -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-lg flex items-center">
+                                    <span class="bg-purple-100 text-purple-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded-full">Wed</span>
+                                    March 20
+                                </h3>
+                                <button class="text-blue-600 text-sm font-medium flex items-center">
+                                    <i class="fas fa-plus mr-1"></i> Add Lesson
+                                </button>
+                            </div>
+                            <div class="space-y-3">
+                                <!-- Lesson Card -->
+                                <div class="lesson-card border border-gray-200 rounded-lg p-4 cursor-pointer">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <div class="flex items-center mb-1">
+                                                <span class="bg-yellow-600 text-white text-xs px-2 py-0.5 rounded mr-2">10:00 AM</span>
+                                                <span class="text-sm font-medium">Paper 3 - Listening</span>
+                                            </div>
+                                            <h4 class="font-semibold text-gray-800">Listening Comprehension</h4>
+                                            <p class="text-sm text-gray-600 mt-1">Practice with past paper audio focusing on note-taking strategies.</p>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <button class="p-2 text-gray-400 hover:text-blue-600">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-2 text-gray-400 hover:text-red-600">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center mt-3 pt-3 border-t border-gray-100">
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded mr-2">Audio</span>
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded">Worksheet</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Friday -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-semibold text-lg flex items-center">
+                                    <span class="bg-red-100 text-red-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded-full">Fri</span>
+                                    March 22
+                                </h3>
+                                <button class="text-blue-600 text-sm font-medium flex items-center">
+                                    <i class="fas fa-plus mr-1"></i> Add Lesson
+                                </button>
+                            </div>
+                            <div class="space-y-3">
+                                <!-- Lesson Card -->
+                                <div class="lesson-card border border-gray-200 rounded-lg p-4 cursor-pointer">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <div class="flex items-center mb-1">
+                                                <span class="bg-indigo-600 text-white text-xs px-2 py-0.5 rounded mr-2">2:00 PM</span>
+                                                <span class="text-sm font-medium">Paper 4 - Speaking</span>
+                                            </div>
+                                            <h4 class="font-semibold text-gray-800">Group Discussion Practice</h4>
+                                            <p class="text-sm text-gray-600 mt-1">Simulated exam conditions with peer evaluation and feedback.</p>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <button class="p-2 text-gray-400 hover:text-blue-600">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-2 text-gray-400 hover:text-red-600">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center mt-3 pt-3 border-t border-gray-100">
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded mr-2">Prompt Cards</span>
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-0.5 rounded">Evaluation Form</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Lesson Details -->
+                    <div class="space-y-6">
+                        <!-- Selected Lesson Details -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <h3 class="font-semibold text-lg mb-4">Lesson Details</h3>
+                        </div>
+</body>
+</html>

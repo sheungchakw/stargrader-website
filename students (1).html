@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - English DSE Teacher Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="hidden md:flex md:flex-shrink-0">
+            <div class="flex flex-col w-64 gradient-bg text-white">
+                <div class="flex items-center justify-center h-16 px-4 border-b border-blue-400">
+                    <div class="flex items-center">
+                        <i class="fas fa-book-open text-2xl mr-2"></i>
+                        <span class="text-xl font-semibold">StarGrader</span>
+                    </div>
+                </div>
+                <div class="flex flex-col flex-grow px-4 py-4 overflow-y-auto">
+                    <div class="space-y-2">
+                        <a href="./dashboard.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            <span>Dashboard</span>
+                        </div></a>
+                        <a href="./students.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer bg-blue-700">
+                            <i class="fas fa-users mr-3"></i>
+                            <span>Students</span>
+                        </div></a>
+                        <a href="./analytics.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-chart-line mr-3"></i>
+                            <span>Analytics</span>
+                        </div></a>
+                        <a href="./teachplan.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-calendar-alt mr-3"></i>
+                            <span>Teaching Plan</span>
+                        </div></a>
+                        <a href="./resources.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-file-alt mr-3"></i>
+                            <span>Resources</span>
+                        </div></a>
+                        <a href="./settings.html"><div class="sidebar-item flex items-center px-4 py-3 rounded-lg cursor-pointer">
+                            <i class="fas fa-cog mr-3"></i>
+                            <span>Settings</span>
+                        </div></a>
+                    </div>
+                    <div class="mt-auto mb-4 px-4">
+                        <div class="bg-blue-700 rounded-lg p-3">
+                            <div class="flex items-center">
+                                <div class="bg-blue-500 rounded-full p-2">
+                                    <i class="fas fa-bell text-white"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium">Upcoming DSE</p>
+                                    <p class="text-xs">15 days remaining</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex flex-col flex-1 overflow-hidden">
+            <!-- Top Navigation -->
+            <div class="flex items-center justify-between h-16 bg-white border-b border-gray-200 px-4">
+                <div class="flex items-center">
+                    <i class="fas fa-bars text-gray-500 mr-4 md:hidden"></i>
+                    <h1 class="text-xl font-semibold text-gray-800">Student Management</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-search text-gray-400 absolute left-3 top-2"></i>
+                        <input type="text" placeholder="Search students..." class="pl-10 pr-4 py-1 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-500 text-xl cursor-pointer"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                    </div>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" class="h-8 w-8 rounded-full">
+                        <span class="ml-2 text-gray-700 hidden md:inline">Ms. Chan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="flex-1 overflow-auto p-4">
+                <!-- Page Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Class 6A Students</h2>
+                        <p class="text-gray-600">Manage and track your students' progress and performance</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center">
+                            <i class="fas fa-plus mr-2"></i> Add Student
+                        </button>
+                        <button class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg flex items-center">
+                            <i class="fas fa-download mr-2"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="bg-white rounded-xl p-4 shadow-sm mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                        <div class="flex space-x-2 mb-4 md:mb-0 overflow-x-auto pb-2 md:pb-0">
+                            <button class="filter-btn px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium">
+                                All Students
+                            </button>
+                            <button class="filter-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm font-medium">
+                                Top Performers
+                            </button>
+                            <button class="filter-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm font-medium">
+                                Needs Attention
+                            </button>
+                            <button class="filter-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm font-medium">
+                                Recently Active
+                            </button>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-sm text-gray-500 mr-2">Sort by:</span>
+                            <select class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>Highest Score</option>
+                                <option>Name A-Z</option>
+                                <option>Recent Activity</option>
+                                <option>Attendance</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Chan Mei S2023001 - Top Performer -->
+                    <a href="./students/S2023001.html"><div class="bg-white rounded-xl shadow-sm overflow-hidden student-card">
+                        <div class="relative">
+                            <div class="h-32 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+                                <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Chan Mei" class="h-20 w-20 rounded-full border-4 border-white shadow-md">
+                            </div>
+                            <div class="absolute top-2 right-2 bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded-full">
+                                Top 1
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Chan Mei</h3>
+                                    <p class="text-gray-500 text-sm">Student ID: S2023001</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded-full">92%</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Content</span>
+                                    <span class="font-medium">95%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-blue-600 h-1.5 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Language</span>
+                                    <span class="font-medium">90%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-green-500 h-1.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                                    <i class="fas fa-envelope mr-1"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div></a>
+
+                    <!-- Lee Ka - Top Performer -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden student-card">
+                        <div class="relative">
+                            <div class="h-32 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Lee Ka" class="h-20 w-20 rounded-full border-4 border-white shadow-md">
+                            </div>
+                            <div class="absolute top-2 right-2 bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded-full">
+                                Top 2
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Lee Ka</h3>
+                                    <p class="text-gray-500 text-sm">Student ID: S2023002</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded-full">89%</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Listening</span>
+                                    <span class="font-medium">91%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-purple-500 h-1.5 rounded-full" style="width: 91%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Organization</span>
+                                    <span class="font-medium">87%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-pink-500 h-1.5 rounded-full" style="width: 87%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                                    <i class="fas fa-envelope mr-1"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wong Siu - Top Performer -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden student-card">
+                        <div class="relative">
+                            <div class="h-32 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center">
+                                <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Wong Siu" class="h-20 w-20 rounded-full border-4 border-white shadow-md">
+                            </div>
+                            <div class="absolute top-2 right-2 bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded-full">
+                                Top 3
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Wong Siu</h3>
+                                    <p class="text-gray-500 text-sm">Student ID: S2023003</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded-full">87%</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Content</span>
+                                    <span class="font-medium">88%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-blue-600 h-1.5 rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Language</span>
+                                    <span class="font-medium">86%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-green-500 h-1.5 rounded-full" style="width: 86%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                                    <i class="fas fa-envelope mr-1"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chan Wai -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden student-card">
+                        <div class="relative">
+                            <div class="h-32 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+                                <div class="h-20 w-20 rounded-full border-4 border-white shadow-md bg-blue-100 flex items-center justify-center text-blue-600 text-2xl font-bold">CW</div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Chan Wai</h3>
+                                    <p class="text-gray-500 text-sm">Student ID: S2023004</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full">85%</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Content</span>
+                                    <span class="font-medium">82%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-blue-600 h-1.5 rounded-full" style="width: 82%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Language</span>
+                                    <span class="font-medium">88%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-green-500 h-1.5 rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                                    <i class="fas fa-envelope mr-1"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lee Tsz -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden student-card">
+                        <div class="relative">
+                            <div class="h-32 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center">
+                                <div class="h-20 w-20 rounded-full border-4 border-white shadow-md bg-purple-100 flex items-center justify-center text-purple-600 text-2xl font-bold">LT</div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Lee Tsz</h3>
+                                    <p class="text-gray-500 text-sm">Student ID: S2023005</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full">88%</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Listening</span>
+                                    <span class="font-medium">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-purple-500 h-1.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Organization</span>
+                                    <span class="font-medium">91%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-pink-500 h-1.5 rounded-full" style="width: 91%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                                    <i class="fas fa-envelope mr-1"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wong Ho - Needs Attention -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden student-card">
+                        <div class="relative">
+                            <div class="h-32 bg-gradient-to-r from-yellow-400 to-yellow-600 flex items-center justify-center">
+                                <div class="h-20 w-20 rounded-full border-4 border-white shadow-md bg-yellow-100 flex items-center justify-center text-yellow-600 text-2xl font-bold">WH</div>
+                            </div>
+                            <div class="absolute top-2 right-2 bg-red-100 text-red-800 text-xs font-bold px-2 py-1 rounded-full">
+                                Needs Help
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Wong Ho</h3>
+                                    <p class="text-gray-500 text-sm">Student ID: S2023006</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-red-100 text-red-800 text-xs font-medium px-2 py-0.5 rounded-full">62%</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Content</span>
+                                    <span class="font-medium">58%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-blue-600 h-1.5 rounded-full" style="width: 58%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Language</span>
+                                    <span class="font-medium">66%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-green-500 h-1.5 rounded-full" style="width: 66%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                                    <i class="fas fa-envelope mr-1"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cheung Lai -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden student-card">
+                        <div class="relative">
+                            <div class="h-32 bg-gradient-to-r from-pink-400 to-pink-600 flex items-center justify-center">
+                                <div class="h-20 w-20 rounded-full border-4 border-white shadow-md bg-pink-100 flex items-center justify-center text-pink-600 text-2xl font-bold">CL</div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Cheung Lai</h3>
+                                    <p class="text-gray-500 text-sm">Student ID: S2023007</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full">71%</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Listening</span>
+                                    <span class="font-medium">68%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-purple-500 h-1.5 rounded-full" style="width: 68%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Organization</span>
+                                    <span class="font-medium">74%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-pink-500 h-1.5 rounded-full" style="width: 74%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                                    <i class="fas fa-envelope mr-1"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Student -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden student-card">
+                        <div class="relative">
+                            <div class="h-32 bg-gradient-to-r from-indigo-400 to-indigo-600 flex items-center justify-center">
+                                <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Additional Student" class="h-20 w-20 rounded-full border-4 border-white shadow-md">
+                            </div>
+                        </div>
+                        <div class="p-4 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Lam Yi</h3>
+                                    <p class="text-gray-500 text-sm">Student ID: S2023008</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full">78%</span>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Content</span>
+                                    <span class="font-medium">80%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-blue-600 h-1.5 rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">Language</span>
+                                    <span class="font-medium">76%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-green-500 h-1.5 rounded-full" style="width: 76%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between">
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                                    <i class="fas fa-envelope mr-1"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-8">
+                    <nav class="inline-flex rounded-md shadow-sm">
+                        <a href="#" class="px-3 py-1 rounded-l-md border border-gray-300 bg-white text-gray-500 hover:bg-gray-50">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                        <a href="#" class="px-3 py-1 border-t border-b border-gray-300 bg-blue-600 text-white">
+                            1
+                        </a>
+                        <a href="#" class="px-3 py-1 border border-gray-300 bg-white text-gray-500 hover:bg-gray-50">
+                            2
+                        </a>
+                        <a href="#" class="px-3 py-1 border border-gray-300 bg-white text-gray-500 hover:bg-gray-50">
+                            3
+                        </a>
+                        <a href="#" class="px-3 py-1 border border-gray-300 bg-white text-gray-500 hover:bg-gray-50">
+                            4
+                        </a>
+                        <a href="#" class="px-3 py-1 rounded-r-md border border-gray-300 bg-white text-gray-500 hover:bg-gray-50">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter button functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-gray-100', 'text-gray-700', 'hover:bg-gray-200');
+                });
+                button.classList.add('bg-blue-600', 'text-white');
+                button.classList.remove('bg-gray-100', 'text-gray-700', 'hover:bg-gray-200');
+            });
+        });
+
+        // Sidebar hover effects
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        sidebarItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.querySelector('i').classList.add('text-white');
+            });
+            item.addEventListener('mouseleave', () => {
+                if(!item.classList.contains('bg-blue-700')) {
+                    item.querySelector('i').classList.remove('text-white');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
